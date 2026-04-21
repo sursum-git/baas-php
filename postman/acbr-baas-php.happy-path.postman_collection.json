@@ -1,0 +1,1109 @@
+﻿{
+    "info":  {
+                 "_postman_id":  "579098d1-c8bd-4bbd-89de-a81faee5c2f1",
+                 "name":  "ACBr BaaS PHP API Happy Path",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "description":  {
+                                     "content":  "Collection enxuta com requests prontos para happy path, organizada por banco.",
+                                     "type":  "text/plain"
+                                 }
+             },
+    "item":  [
+                 {
+                     "name":  "Banco do Brasil",
+                     "item":  [
+                                  {
+                                      "name":  "Extrato",
+                                      "item":  [
+                                                   {
+                                                       "id":  "371f55b9-1528-482f-9c2a-83b494e3b30c",
+                                                       "name":  "Extrato - Consultar",
+                                                       "request":  {
+                                                                       "name":  "Extrato - Consultar",
+                                                                       "description":  "",
+                                                                       "url":  {
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "extratos",
+                                                                                                "consultar"
+                                                                                            ],
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "query":  [
+
+                                                                                             ],
+                                                                                   "variable":  [
+
+                                                                                                ]
+                                                                               },
+                                                                       "header":  [
+                                                                                      {
+                                                                                          "key":  "Content-Type",
+                                                                                          "value":  "application/json"
+                                                                                      },
+                                                                                      {
+                                                                                          "key":  "Accept",
+                                                                                          "value":  "application/json"
+                                                                                      }
+                                                                                  ],
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\r\n    \"bank\":  \"bb\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"mciTestHeader\":  \"{{mciTestHeader}}\",\r\n    \"agency\":  \"{{agency}}\",\r\n    \"account\":  \"{{account}}\",\r\n    \"startDate\":  \"{{startDate}}\",\r\n    \"endDate\":  \"{{endDate}}\",\r\n    \"page\":  \"{{page}}\",\r\n    \"pageSize\":  \"{{pageSize}}\"\r\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "headerFamily":  "json",
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "auth":  null
+                                                                   },
+                                                       "response":  [
+
+                                                                    ],
+                                                       "event":  [
+
+                                                                 ],
+                                                       "protocolProfileBehavior":  {
+                                                                                       "disableBodyPruning":  true
+                                                                                   }
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "Pagamentos",
+                                      "item":  [
+                                                   {
+                                                       "name":  "Boletos",
+                                                       "item":  [
+                                                                    {
+                                                                        "id":  "c02e150d-dacb-40ed-baee-2d473851c53f",
+                                                                        "name":  "Enviar lote de boletos BB",
+                                                                        "request":  {
+                                                                                        "name":  "Enviar lote de boletos BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "boletos",
+                                                                                                                 "lotes"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"tls\":  {\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            },\r\n    \"scopes\":  [\r\n                   \"pagamentos-lote.boletos-requisicao\"\r\n               ],\r\n    \"payload\":  {\r\n                    \"digitoConta\":  \"{{digitoConta}}\",\r\n                    \"lancamentos\":  [\r\n                                        {\r\n                                            \"numeroCodigoBarras\":  \"{{boletoBarcode}}\",\r\n                                            \"numeroDocumentoDebito\":  \"{{numeroDocumentoDebito}}\",\r\n                                            \"descricaoPagamento\":  \"Pagamento boleto teste\",\r\n                                            \"dataPagamento\":  \"{{endDate}}\",\r\n                                            \"valorPagamento\":  \"{{paymentAmount}}\"\r\n                                        }\r\n                                    ],\r\n                    \"codigoContrato\":  \"{{codigoContrato}}\",\r\n                    \"conta\":  \"{{account}}\",\r\n                    \"agencia\":  \"{{agency}}\"\r\n                }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "27596430-e468-42d7-984c-dd8d13e0055f",
+                                                                        "name":  "Consultar lote de boletos BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar lote de boletos BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "boletos",
+                                                                                                                 "lotes",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "e37badab-ca64-4d87-939e-76b174810059",
+                                                                        "name":  "Consultar pagamento especÃ­fico de boleto BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar pagamento especÃ­fico de boleto BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "boletos",
+                                                                                                                 "pagamentos",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    }
+                                                                ]
+                                                   },
+                                                   {
+                                                       "name":  "Guias Codigo de Barras",
+                                                       "item":  [
+                                                                    {
+                                                                        "id":  "106b1c02-15a2-4569-8782-dc24642a60e8",
+                                                                        "name":  "Enviar lote de guias com cÃ³digo de barras BB",
+                                                                        "request":  {
+                                                                                        "name":  "Enviar lote de guias com cÃ³digo de barras BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "guias-codigo-barras",
+                                                                                                                 "lotes"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"tls\":  {\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            },\r\n    \"payload\":  {\r\n                    \"lancamentos\":  [\r\n                                        {\r\n                                            \"descricaoPagamento\":  \"Guia teste\",\r\n                                            \"numeroDocumentoDebito\":  \"{{numeroDocumentoDebito}}\",\r\n                                            \"codigoBarras\":  \"{{guiaBarcode}}\",\r\n                                            \"dataPagamento\":  \"{{endDate}}\",\r\n                                            \"valorPagamento\":  \"{{paymentAmount}}\"\r\n                                        }\r\n                                    ],\r\n                    \"codigoContrato\":  \"{{codigoContrato}}\"\r\n                }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "c2170729-9fd1-4bb9-917b-722da11ccf03",
+                                                                        "name":  "Consultar lote de guias com cÃ³digo de barras BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar lote de guias com cÃ³digo de barras BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "guias-codigo-barras",
+                                                                                                                 "lotes",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "84e526d7-3368-46dd-a979-b4752a5760f7",
+                                                                        "name":  "Consultar pagamento especÃ­fico de guia com cÃ³digo de barras BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar pagamento especÃ­fico de guia com cÃ³digo de barras BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "guias-codigo-barras",
+                                                                                                                 "pagamentos",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    }
+                                                                ]
+                                                   },
+                                                   {
+                                                       "name":  "GRU",
+                                                       "item":  [
+                                                                    {
+                                                                        "id":  "6a416141-e382-489e-be43-09844698422f",
+                                                                        "name":  "Enviar lote GRU BB",
+                                                                        "request":  {
+                                                                                        "name":  "Enviar lote GRU BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gru"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"tls\":  {\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            },\r\n    \"payload\":  {\r\n                    \"listaRequisicao\":  [\r\n                                            {\r\n                                                \"numeroReferencia\":  \"{{referenceNumber}}\",\r\n                                                \"valorPagamento\":  \"{{paymentAmount}}\",\r\n                                                \"textoPagamento\":  \"Pagamento GRU\",\r\n                                                \"codigoBarras\":  \"{{guiaBarcode}}\",\r\n                                                \"dataPagamento\":  \"{{endDate}}\",\r\n                                                \"numeroDocumentoDebito\":  \"{{numeroDocumentoDebito}}\"\r\n                                            }\r\n                                        ],\r\n                    \"codigoContrato\":  \"{{codigoContrato}}\"\r\n                }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "24d73620-1907-4953-a460-a65745a3b155",
+                                                                        "name":  "Consultar lote GRU BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar lote GRU BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gru",
+                                                                                                                 "lotes",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "70a9eaa9-463a-4af6-b47f-05780e19483e",
+                                                                        "name":  "Consultar pagamento especÃ­fico GRU BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar pagamento especÃ­fico GRU BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gru",
+                                                                                                                 "pagamentos",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    }
+                                                                ]
+                                                   },
+                                                   {
+                                                       "name":  "DARF",
+                                                       "item":  [
+                                                                    {
+                                                                        "id":  "68b0fdcd-0955-470c-afe3-a4dc15cb19aa",
+                                                                        "name":  "Enviar lote DARF BB",
+                                                                        "request":  {
+                                                                                        "name":  "Enviar lote DARF BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "darf"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"tls\":  {\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            },\r\n    \"payload\":  {\r\n                    \"lancamentos\":  [\r\n                                        {\r\n                                            \"codigoReceitaTributo\":  \"{{codigoReceitaTributo}}\",\r\n                                            \"valorPrincipal\":  \"{{paymentAmount}}\",\r\n                                            \"numeroReferencia\":  \"{{referenceNumber}}\",\r\n                                            \"valorPagamento\":  \"{{paymentAmount}}\",\r\n                                            \"codigoIdentificadorTributo\":  \"{{codigoIdentificadorTributo}}\",\r\n                                            \"dataPagamento\":  \"{{endDate}}\",\r\n                                            \"numeroDocumentoDebito\":  \"{{numeroDocumentoDebito}}\"\r\n                                        }\r\n                                    ],\r\n                    \"codigoContrato\":  \"{{codigoContrato}}\"\r\n                }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "822fa2f6-1d99-445f-b437-9b79e32d540d",
+                                                                        "name":  "Consultar lote DARF BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar lote DARF BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "darf",
+                                                                                                                 "lotes",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "ac8f7cd4-0039-46b5-862a-05cefbe163c0",
+                                                                        "name":  "Consultar pagamento especÃ­fico DARF BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar pagamento especÃ­fico DARF BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "darf",
+                                                                                                                 "pagamentos",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    }
+                                                                ]
+                                                   },
+                                                   {
+                                                       "name":  "GPS",
+                                                       "item":  [
+                                                                    {
+                                                                        "id":  "2bbf4fe2-d269-4bac-9651-f5f793d0ba4b",
+                                                                        "name":  "Enviar lote GPS BB",
+                                                                        "request":  {
+                                                                                        "name":  "Enviar lote GPS BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gps"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"tls\":  {\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            },\r\n    \"payload\":  {\r\n                    \"lancamentos\":  [\r\n                                        {\r\n                                            \"mesAnoCompetenciaGuiaPrevidenciaSocial\":  \"{{competenciaGps}}\",\r\n                                            \"numeroIdentificacaoContribuinteGuiaPrevidenciaSocial\":  \"{{identificacaoContribuinte}}\",\r\n                                            \"valorPagamento\":  \"{{paymentAmount}}\",\r\n                                            \"valorPrevistoInstNacSeguridadeSocialGuiaPrevidenciaSocial\":  \"{{paymentAmount}}\",\r\n                                            \"codigoReceitaTributoGuiaPrevidenciaSocial\":  \"{{codigoReceitaGps}}\",\r\n                                            \"dataPagamento\":  \"{{endDate}}\",\r\n                                            \"numeroDocumentoDebito\":  \"{{numeroDocumentoDebito}}\"\r\n                                        }\r\n                                    ],\r\n                    \"codigoContrato\":  \"{{codigoContrato}}\"\r\n                }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "a45697ac-7dc7-4c5b-9631-45951588d91a",
+                                                                        "name":  "Consultar lote GPS BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar lote GPS BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gps",
+                                                                                                                 "lotes",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    },
+                                                                    {
+                                                                        "id":  "a87ba88e-71ad-4344-9a4f-4de2da3e5435",
+                                                                        "name":  "Consultar pagamento especÃ­fico GPS BB",
+                                                                        "request":  {
+                                                                                        "name":  "Consultar pagamento especÃ­fico GPS BB",
+                                                                                        "description":  "",
+                                                                                        "url":  {
+                                                                                                    "path":  [
+                                                                                                                 "api",
+                                                                                                                 "pagamentos",
+                                                                                                                 "bb",
+                                                                                                                 "gps",
+                                                                                                                 "pagamentos",
+                                                                                                                 "consultar"
+                                                                                                             ],
+                                                                                                    "host":  [
+                                                                                                                 "{{baseUrl}}"
+                                                                                                             ],
+                                                                                                    "query":  [
+
+                                                                                                              ],
+                                                                                                    "variable":  [
+
+                                                                                                                 ]
+                                                                                                },
+                                                                                        "header":  [
+                                                                                                       {
+                                                                                                           "key":  "Content-Type",
+                                                                                                           "value":  "application/json"
+                                                                                                       },
+                                                                                                       {
+                                                                                                           "key":  "Accept",
+                                                                                                           "value":  "application/json"
+                                                                                                       }
+                                                                                                   ],
+                                                                                        "method":  "POST",
+                                                                                        "body":  {
+                                                                                                     "mode":  "raw",
+                                                                                                     "raw":  "{\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"developerApplicationKey\":  \"{{developerApplicationKey}}\",\r\n    \"id\":  \"{{requestId}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                                     "options":  {
+                                                                                                                     "raw":  {
+                                                                                                                                 "headerFamily":  "json",
+                                                                                                                                 "language":  "json"
+                                                                                                                             }
+                                                                                                                 }
+                                                                                                 },
+                                                                                        "auth":  null
+                                                                                    },
+                                                                        "response":  [
+
+                                                                                     ],
+                                                                        "event":  [
+
+                                                                                  ],
+                                                                        "protocolProfileBehavior":  {
+                                                                                                        "disableBodyPruning":  true
+                                                                                                    }
+                                                                    }
+                                                                ]
+                                                   }
+                                               ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Inter",
+                     "item":  [
+                                  {
+                                      "name":  "Extrato",
+                                      "item":  [
+                                                   {
+                                                       "id":  "371f55b9-1528-482f-9c2a-83b494e3b30c",
+                                                       "name":  "Extrato - Consultar",
+                                                       "request":  {
+                                                                       "name":  "Extrato - Consultar",
+                                                                       "description":  "",
+                                                                       "url":  {
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "extratos",
+                                                                                                "consultar"
+                                                                                            ],
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "query":  [
+
+                                                                                             ],
+                                                                                   "variable":  [
+
+                                                                                                ]
+                                                                               },
+                                                                       "header":  [
+                                                                                      {
+                                                                                          "key":  "Content-Type",
+                                                                                          "value":  "application/json"
+                                                                                      },
+                                                                                      {
+                                                                                          "key":  "Accept",
+                                                                                          "value":  "application/json"
+                                                                                      }
+                                                                                  ],
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\r\n    \"bank\":  \"inter\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"account\":  \"{{account}}\",\r\n    \"startDate\":  \"{{startDate}}\",\r\n    \"endDate\":  \"{{endDate}}\",\r\n    \"page\":  \"{{page}}\",\r\n    \"pageSize\":  \"{{pageSize}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "headerFamily":  "json",
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "auth":  null
+                                                                   },
+                                                       "response":  [
+
+                                                                    ],
+                                                       "event":  [
+
+                                                                 ],
+                                                       "protocolProfileBehavior":  {
+                                                                                       "disableBodyPruning":  true
+                                                                                   }
+                                                   }
+                                               ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Sicoob",
+                     "item":  [
+                                  {
+                                      "name":  "Extrato",
+                                      "item":  [
+                                                   {
+                                                       "id":  "371f55b9-1528-482f-9c2a-83b494e3b30c",
+                                                       "name":  "Extrato - Consultar",
+                                                       "request":  {
+                                                                       "name":  "Extrato - Consultar",
+                                                                       "description":  "",
+                                                                       "url":  {
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "extratos",
+                                                                                                "consultar"
+                                                                                            ],
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "query":  [
+
+                                                                                             ],
+                                                                                   "variable":  [
+
+                                                                                                ]
+                                                                               },
+                                                                       "header":  [
+                                                                                      {
+                                                                                          "key":  "Content-Type",
+                                                                                          "value":  "application/json"
+                                                                                      },
+                                                                                      {
+                                                                                          "key":  "Accept",
+                                                                                          "value":  "application/json"
+                                                                                      }
+                                                                                  ],
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\r\n    \"bank\":  \"sicoob\",\r\n    \"environment\":  \"{{environment}}\",\r\n    \"clientId\":  \"{{clientId}}\",\r\n    \"clientSecret\":  \"{{clientSecret}}\",\r\n    \"agency\":  \"{{agency}}\",\r\n    \"account\":  \"{{account}}\",\r\n    \"startDate\":  \"{{startDate}}\",\r\n    \"endDate\":  \"{{endDate}}\",\r\n    \"tls\":  {\r\n                \"localCertPath\":  \"{{localCertPath}}\",\r\n                \"localPrivateKeyPath\":  \"{{localPrivateKeyPath}}\",\r\n                \"caFilePath\":  \"{{caFilePath}}\",\r\n                \"passphrase\":  \"{{passphrase}}\"\r\n            }\r\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "headerFamily":  "json",
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "auth":  null
+                                                                   },
+                                                       "response":  [
+
+                                                                    ],
+                                                       "event":  [
+
+                                                                 ],
+                                                       "protocolProfileBehavior":  {
+                                                                                       "disableBodyPruning":  true
+                                                                                   }
+                                                   }
+                                               ]
+                                  }
+                              ]
+                 }
+             ],
+    "event":  [
+
+              ],
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "{{baseUrl}}"
+                     }
+                 ]
+}
